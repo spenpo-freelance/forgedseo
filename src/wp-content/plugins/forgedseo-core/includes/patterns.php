@@ -150,8 +150,9 @@ function forgedseo_core_home_sections()
         'pipeline' => __('Home: how it works', 'forgedseo-core'),
         'agents'   => __('Home: agents', 'forgedseo-core'),
         'why'      => __('Home: why ForgedSEO', 'forgedseo-core'),
-        'plans'    => __('Home: plans', 'forgedseo-core'),
-        'contact'  => __('Home: contact', 'forgedseo-core'),
+        'plans'      => __('Home: plans', 'forgedseo-core'),
+        'newsletter' => __('Home: newsletter', 'forgedseo-core'),
+        'contact'    => __('Home: contact', 'forgedseo-core'),
     );
 }
 

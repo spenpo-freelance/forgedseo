@@ -601,6 +601,112 @@ function forgedseo_core_s_cta_band($a)
 }
 
 /**
+ * Buttondown username for the public embed form (no API key).
+ *
+ * @return string
+ */
+function forgedseo_core_newsletter_username()
+{
+    return 'forged-seo';
+}
+
+/**
+ * @return string
+ */
+function forgedseo_core_newsletter_archive_url()
+{
+    return 'https://buttondown.com/' . forgedseo_core_newsletter_username();
+}
+
+/**
+ * @return string
+ */
+function forgedseo_core_newsletter_action_url()
+{
+    return 'https://buttondown.com/api/emails/embed-subscribe/' . forgedseo_core_newsletter_username();
+}
+
+/**
+ * Home-band and footer hash for the newsletter section.
+ *
+ * @return string
+ */
+function forgedseo_core_newsletter_anchor()
+{
+    return 'newsletter';
+}
+
+/**
+ * Plain Buttondown embed form (email + hidden embed=1). Delivery of the
+ * template pack is the Buttondown welcome email, not this site.
+ *
+ * @param string $input_id Unique input id (home and post can share a page).
+ * @return string
+ */
+function forgedseo_core_newsletter_form($input_id = 'fseo-newsletter-email')
+{
+    $input_id = sanitize_html_class($input_id);
+    if ($input_id === '') {
+        $input_id = 'fseo-newsletter-email';
+    }
+
+    $archive = forgedseo_core_newsletter_archive_url();
+    $label = esc_html__('Email', 'forgedseo-core');
+    $submit = esc_html__('Send me the templates', 'forgedseo-core');
+
+    return '<form class="fseo-newsletter__form" action="' . esc_url(forgedseo_core_newsletter_action_url())
+        . '" method="post" target="popupwindow" onsubmit="window.open(\'' . esc_js($archive) . '\', \'popupwindow\')">'
+        . '<label class="fseo-newsletter__label" for="' . esc_attr($input_id) . '">' . $label . '</label>'
+        . '<div class="fseo-newsletter__row">'
+        . '<input class="fseo-newsletter__input" type="email" name="email" id="' . esc_attr($input_id)
+        . '" required autocomplete="email" spellcheck="false">'
+        . '<input type="hidden" name="embed" value="1">'
+        . '<button class="fseo-btn fseo-btn--primary fseo-newsletter__submit" type="submit">' . $submit . '</button>'
+        . '</div>'
+        . '</form>';
+}
+
+/**
+ * Newsletter lead magnet: home band (`#newsletter`) or compact post box.
+ *
+ * @param string $variant band|box
+ * @return string
+ */
+function forgedseo_core_s_newsletter($variant = 'band')
+{
+    $note = __('One email a month. Unsubscribe anytime.', 'forgedseo-core');
+
+    if ($variant === 'box') {
+        return forgedseo_core_b_group(
+            'fseo-newsletter fseo-newsletter--box',
+            forgedseo_core_b_h(
+                __('Want the templates behind this post?', 'forgedseo-core'),
+                3,
+                'fseo-h3'
+            ) . "\n\n"
+            . forgedseo_core_b_p(
+                __('Subscribe and I’ll send you the prompt templates I use to plan, research, and write.', 'forgedseo-core')
+            ) . "\n\n"
+            . forgedseo_core_b_html(forgedseo_core_newsletter_form('fseo-newsletter-email-post')) . "\n\n"
+            . forgedseo_core_b_p($note, 'fseo-fineprint')
+        );
+    }
+
+    return forgedseo_core_s_band(
+        'paper',
+        'fseo-newsletter',
+        forgedseo_core_s_head(
+            __('Free templates', 'forgedseo-core'),
+            __('Get the templates behind ForgedSEO', 'forgedseo-core'),
+            __('Subscribe to the monthly newsletter and I’ll send you the prompt templates I use to plan, research, and write ForgedSEO posts. Each issue is a behind-the-scenes look at how the engine works and where SEO is heading.', 'forgedseo-core')
+        ) . "\n\n"
+        . forgedseo_core_b_html(forgedseo_core_newsletter_form('fseo-newsletter-email')) . "\n\n"
+        . forgedseo_core_b_p($note, 'fseo-fineprint'),
+        array('anchor' => forgedseo_core_newsletter_anchor())
+    );
+}
+
+/**
  * Query Loop rendered as post cards.
  *
  * @param array  $query      Query block `query` attribute.

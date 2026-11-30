@@ -1280,6 +1280,117 @@ body.forgedseo-core .fseo-form-card em.wpforms-error {
   color: var(--fseo-ember-soft) !important;
 }
 
+/* Newsletter lead magnet (home #newsletter band + single-post box) */
+body.forgedseo-core .fseo-newsletter {
+  scroll-margin-top: var(--fseo-header-height);
+}
+
+body.forgedseo-core .fseo-s.fseo-newsletter {
+  background:
+    radial-gradient(48rem 28rem at 8% 0%, rgba(var(--fseo-glow), 0.08), transparent 62%),
+    var(--fseo-paper-200);
+}
+
+body.forgedseo-core .fseo-s--paper + .fseo-newsletter {
+  padding-top: var(--fseo-band-space);
+}
+
+body.forgedseo-core .fseo-s.fseo-newsletter > .fseo-wrap {
+  gap: 1.5rem;
+}
+
+body.forgedseo-core .fseo-newsletter .fseo-head {
+  gap: 1rem;
+}
+
+body.forgedseo-core .fseo-newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 40rem;
+}
+
+body.forgedseo-core .fseo-newsletter__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fseo-ink);
+}
+
+body.forgedseo-core .fseo-newsletter__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+body.forgedseo-core .fseo-newsletter__input {
+  box-sizing: border-box;
+  flex: 1 1 14rem;
+  min-height: 52px;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--fseo-line);
+  border-radius: 10px;
+  background: var(--fseo-white);
+  color: var(--fseo-ink);
+  font: inherit;
+  font-size: 1rem;
+  box-shadow: none;
+}
+
+body.forgedseo-core .fseo-newsletter__input:focus,
+body.forgedseo-core .fseo-newsletter__input:focus-visible {
+  border-color: var(--fseo-ember-hot);
+  outline: 2px solid rgba(var(--fseo-glow), 0.35);
+  outline-offset: 1px;
+}
+
+body.forgedseo-core .fseo-newsletter__submit {
+  cursor: pointer;
+  appearance: none;
+  flex: 0 0 auto;
+  min-height: 52px;
+  padding: 0.95rem 1.65rem;
+}
+
+body.forgedseo-core .fseo-newsletter__submit:focus,
+body.forgedseo-core .fseo-newsletter__submit:focus-visible {
+  outline: 2px solid rgba(var(--fseo-glow), 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 599px) {
+  body.forgedseo-core .fseo-newsletter__submit {
+    width: 100%;
+  }
+}
+
+body.forgedseo-core .fseo-newsletter--box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  width: 100%;
+  max-width: 45rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  border: 1px solid var(--fseo-line);
+  border-radius: var(--fseo-radius-lg);
+  background: var(--fseo-paper-200);
+  color: var(--fseo-muted);
+}
+
+body.forgedseo-core .fseo-s--paper .fseo-newsletter--box .fseo-h3 {
+  color: var(--fseo-ink);
+}
+
+body.forgedseo-core .fseo-s .fseo-newsletter--box p {
+  font-size: 1rem;
+}
+
+body.forgedseo-core .fseo-newsletter--box .fseo-newsletter__form {
+  max-width: none;
+}
+
 /* Paper hero with a price card (Managed Service) */
 body.forgedseo-core .fseo-hero2--page {
   padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2rem + 5vw, 7rem);
