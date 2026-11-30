@@ -33,6 +33,7 @@ $sections = array(
             ),
         )
     ),
+    forgedseo_core_s_demo(),
     forgedseo_core_s_steps(
         array(
             'class'  => 'fseo-timeline',

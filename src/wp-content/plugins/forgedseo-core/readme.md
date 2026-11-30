@@ -5,7 +5,7 @@ Custom plugin for forgedseo.com. Holds design tokens, CSS, JS, the `[forgedseo_c
 Layouts are built from shared section builders in `includes/sections.php`:
 
 - Home: `patterns/home-*.php`, combined as `forgedseo/home`.
-- Managed Service, Enterprise, About, Privacy Policy and Terms: `patterns/page-*.php` (`forgedseo/page-*`). Each page body is only `<!-- wp:pattern {"slug":"forgedseo/page-…"} /-->`, set by the `forgedseo_core_pages` migration in `includes/pages.php`.
+- Managed Service, Enterprise, About, Privacy Policy and Terms: `patterns/page-*.php` (`forgedseo/page-*`). Each page body is only `<!-- wp:pattern {"slug":"forgedseo/page-…"} /-->`, set by the `forgedseo_core_pages` migration in `includes/pages.php`. Managed Service includes a product-demo YouTube section (`#demo`); VideoObject JSON-LD is emitted from `includes/video.php` on pages that embed it.
 - Blog index, single post and 404: `patterns/template-*.php`, referenced from the Twenty Twenty-Five `home`, `single` and `404` templates in the database by the same migration.
 - Author archive: `patterns/template-author.php`, registered as the `author` block template (`register_block_template( 'forgedseo-core//author' )`) because Twenty Twenty-Five has no `author.html`. Name, bio, and nicename come from the WordPress user (edited in wp-admin or mcp-wp), not from this plugin.
 - Author slug 301: `includes/author.php` 301s the previous nicename stored in option `forgedseo_core_author_old_nicename` to the live author's current archive.

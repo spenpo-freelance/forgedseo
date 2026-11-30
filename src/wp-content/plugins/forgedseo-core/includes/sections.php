@@ -78,6 +78,17 @@ function forgedseo_core_b_group($class, $inner, $args = array())
 }
 
 /**
+ * Raw HTML block (iframes and other markup builders cannot express).
+ *
+ * @param string $html
+ * @return string
+ */
+function forgedseo_core_b_html($html)
+{
+    return forgedseo_core_b('html', array(), $html);
+}
+
+/**
  * @param string $html
  * @param string $class
  * @return string
@@ -415,6 +426,34 @@ function forgedseo_core_s_agents($a)
         isset($a['class']) ? $a['class'] : 'fseo-agents',
         forgedseo_core_s_head($a['kicker'], $a['title'], $a['lede']) . "\n\n" . forgedseo_core_b_group('fseo-agents__list', $list),
         array('wrap' => 'fseo-split')
+    );
+}
+
+/**
+ * Product-demo YouTube embed (Managed Service).
+ *
+ * @return string
+ */
+function forgedseo_core_s_demo()
+{
+    $video = forgedseo_core_demo_video();
+    $title = esc_attr($video['name']);
+    $iframe = '<div class="fseo-demo__frame"><iframe src="' . esc_url($video['embed_url'])
+        . '" title="' . $title . '" width="1600" height="900" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+
+    $watch = '<a href="' . esc_url($video['watch_url']) . '">' . esc_html__('Watch on YouTube', 'forgedseo-core') . '</a>';
+
+    return forgedseo_core_s_band(
+        'dark',
+        'fseo-demo',
+        forgedseo_core_s_head(
+            'Product demo',
+            'Turn a knowledge base<br>into SEO content.',
+            'A twelve-minute walkthrough of the same engine we run for Managed clients.'
+        ) . "\n\n"
+        . forgedseo_core_b_html($iframe) . "\n\n"
+        . forgedseo_core_b_p($watch, 'fseo-fineprint'),
+        array('anchor' => 'demo')
     );
 }
 

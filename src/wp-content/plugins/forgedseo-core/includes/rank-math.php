@@ -6,6 +6,14 @@
  * but does not register those keys for /wp/v2. REST clients (application
  * passwords, MCP connectors) can then read and write them via the post/page
  * `meta` object without going through Rank Math's own admin routes.
+ *
+ * VideoObject for the Managed Service YouTube demo is not registered here.
+ * Rank Math Pro auto-detects YouTube iframes from post_content (and, with
+ * Autodetect Video, from `rank_math/video/parser_content`) then stores
+ * `rank_math_schema_VideoObject` post meta. The service page body is only a
+ * `core/pattern` reference, so includes/video.php injects a complete
+ * VideoObject into `rank_math/json_ld` and replaces any auto-generated copy
+ * of that video instead of printing a second JSON-LD script.
  */
 
 if (!defined('ABSPATH')) {
