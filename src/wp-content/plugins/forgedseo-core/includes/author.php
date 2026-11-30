@@ -1,28 +1,18 @@
 <?php
 /**
- * One-shot migrate for the ForgedSEO author profile (Spencer Pope).
+ * 301 the previous author archive slug to the live author's current archive.
  *
- * Rsync deploys do not re-run activation hooks, so this lives on init and
- * retries until the user exists (looked up by email, never by ID) and the
- * write succeeds — same contract as the AIOSEO 0.1.5 marketing-page migrate.
+ * The old nicename is stored in option `forgedseo_core_author_old_nicename`
+ * (set by the 0.4.3 migrate; production already has it). The destination is
+ * the current nicename of the live user — the plugin does not own or rewrite
+ * their profile.
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-add_action('init', 'forgedseo_core_author_maybe_migrate', 20);
 add_action('template_redirect', 'forgedseo_core_author_old_slug_redirect');
-
-/**
- * Option that records the last completed author-profile migrate.
- *
- * @return string
- */
-function forgedseo_core_author_option()
-{
-    return 'forgedseo_core_author_profile';
-}
 
 /**
  * Option storing the previous author nicename for a 301.
@@ -35,156 +25,72 @@ function forgedseo_core_author_old_nicename_option()
 }
 
 /**
- * Version written to the option after a successful migrate.
+ * Option storing the author user ID once resolved.
  *
  * @return string
  */
-function forgedseo_core_author_target_version()
+function forgedseo_core_author_user_id_option()
 {
-    return '0.4.3';
+    return 'forgedseo_core_author_user_id';
 }
 
 /**
- * Production author email (lookup key; not an ID).
+ * Bootstrap nicename used only to find the author for the old-slug 301.
+ *
+ * Production already uses this slug. It is never written back onto the user.
  *
  * @return string
  */
-function forgedseo_core_author_email()
-{
-    return 'spenpo@spenpo.com';
-}
-
-/**
- * Canonical author archive slug.
- *
- * @return string
- */
-function forgedseo_core_author_nicename()
+function forgedseo_core_author_bootstrap_nicename()
 {
     return 'spencer-pope';
 }
 
 /**
- * Canonical author biography.
+ * Live author whose archive is the 301 destination.
  *
- * @return string
- */
-function forgedseo_core_author_bio()
-{
-    return 'Spencer Pope builds ForgedSEO, an agentic system for keeping WordPress sites updated, optimized, and publishing. A former 4th grade teacher turned software engineer, he led an engineering team at Blockchains, Inc. before going independent, and now runs Shayano Labs, a studio building AI-assisted web operations for small businesses.';
-}
-
-/**
- * Canonical profile fields written by the migrate.
+ * Prefers a stored user ID so a later nicename change still redirects.
+ * Bootstraps once by looking up the current production slug.
  *
- * @return array<string, string>
+ * @return WP_User|null
  */
-function forgedseo_core_author_desired_fields()
+function forgedseo_core_author_user()
 {
-    return array(
-        'first_name'    => 'Spencer',
-        'last_name'     => 'Pope',
-        'display_name'  => 'Spencer Pope',
-        'nickname'      => 'Spencer Pope',
-        'user_nicename' => forgedseo_core_author_nicename(),
-        'description'   => forgedseo_core_author_bio(),
-    );
-}
-
-/**
- * One-shot migrate after deploy/upgrade: Spencer Pope profile + old-slug 301.
- *
- * @return void
- */
-function forgedseo_core_author_maybe_migrate()
-{
-    $done = (string) get_option(forgedseo_core_author_option(), '');
-    if (version_compare($done, forgedseo_core_author_target_version(), '>=')) {
-        return;
-    }
-
-    if (!forgedseo_core_author_migrate_profile()) {
-        return;
-    }
-
-    update_option(forgedseo_core_author_option(), forgedseo_core_author_target_version(), true);
-}
-
-/**
- * Look the author up by email and write canonical name, slug, and bio.
- *
- * @return bool True when the user exists and fields match (or the write succeeded).
- */
-function forgedseo_core_author_migrate_profile()
-{
-    $user = get_user_by('email', forgedseo_core_author_email());
-    if (!$user instanceof WP_User) {
-        return false;
-    }
-
-    forgedseo_core_author_remember_old_nicename((string) $user->user_nicename);
-
-    if (forgedseo_core_author_profile_is_current($user)) {
-        return true;
-    }
-
-    $fields = forgedseo_core_author_desired_fields();
-    $fields['ID'] = (int) $user->ID;
-
-    $result = wp_update_user($fields);
-    if (is_wp_error($result) || absint($result) <= 0) {
-        return false;
-    }
-
-    $updated = get_userdata(absint($result));
-
-    return $updated instanceof WP_User && forgedseo_core_author_profile_is_current($updated);
-}
-
-/**
- * Persist the previous nicename once so /author/{old}/ can 301.
- *
- * @param string $nicename
- * @return void
- */
-function forgedseo_core_author_remember_old_nicename($nicename)
-{
-    $nicename = sanitize_title((string) $nicename);
-    $desired = forgedseo_core_author_nicename();
-    if ($nicename === '' || $nicename === $desired) {
-        return;
-    }
-
-    $stored = (string) get_option(forgedseo_core_author_old_nicename_option(), '');
-    if ($stored !== '') {
-        return;
-    }
-
-    update_option(forgedseo_core_author_old_nicename_option(), $nicename, true);
-}
-
-/**
- * @param WP_User $user
- * @return bool
- */
-function forgedseo_core_author_profile_is_current($user)
-{
-    if (!$user instanceof WP_User) {
-        return false;
-    }
-
-    foreach (forgedseo_core_author_desired_fields() as $key => $value) {
-        $current = (string) $user->get($key);
-        if ($current !== $value) {
-            return false;
+    $id = absint(get_option(forgedseo_core_author_user_id_option(), 0));
+    if ($id > 0) {
+        $user = get_userdata($id);
+        if ($user instanceof WP_User) {
+            return $user;
         }
     }
 
-    return true;
+    $user = get_user_by('slug', forgedseo_core_author_bootstrap_nicename());
+    if (!$user instanceof WP_User) {
+        return null;
+    }
+
+    update_option(forgedseo_core_author_user_id_option(), (int) $user->ID, true);
+
+    return $user;
 }
 
 /**
- * 301 the previous author archive URL to /author/spencer-pope/.
+ * Current author archive slug from the live user.
+ *
+ * @return string
+ */
+function forgedseo_core_author_current_nicename()
+{
+    $user = forgedseo_core_author_user();
+    if (!$user instanceof WP_User) {
+        return '';
+    }
+
+    return sanitize_title((string) $user->user_nicename);
+}
+
+/**
+ * 301 the previous author archive URL to the live author's archive.
  *
  * Runs on 404 as well: after the nicename change the old slug is not an author.
  *
@@ -193,8 +99,8 @@ function forgedseo_core_author_profile_is_current($user)
 function forgedseo_core_author_old_slug_redirect()
 {
     $from = sanitize_title((string) get_option(forgedseo_core_author_old_nicename_option(), ''));
-    $to = forgedseo_core_author_nicename();
-    if ($from === '' || $from === $to) {
+    $to = forgedseo_core_author_current_nicename();
+    if ($from === '' || $to === '' || $from === $to) {
         return;
     }
 
