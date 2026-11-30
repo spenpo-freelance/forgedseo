@@ -5,10 +5,11 @@
  * The YouTube player lives in the `forgedseo/page-service` pattern (not in
  * post_content), so Rank Math Pro auto-detect will not see it on save unless
  * we append the embed URL via `rank_math/video/parser_content`. Front-end
- * schema is injected into Rank Math's `rank_math/json_ld` graph when Rank Math
- * is present, replacing any auto-generated VideoObject for this video so the
- * page does not emit a duplicate. When Rank Math is absent (Playground / AIOSEO
- * only), a single JSON-LD script is printed on wp_head.
+ * schema is injected into Rank Math's `rank_math/json_ld` graph on `/service/`
+ * only, replacing any auto-generated VideoObject for this video on that page so
+ * it does not emit a duplicate. Posts that embed the same YouTube id are not
+ * touched. When Rank Math is absent (Playground / AIOSEO only), a single
+ * JSON-LD script is printed on wp_head of `/service/`.
  */
 
 if (!defined('ABSPATH')) {
@@ -120,42 +121,36 @@ function forgedseo_core_demo_video_object()
 }
 
 /**
- * Whether a post body (or the service slug) embeds the product demo.
+ * Whether this post is the Managed Service page that owns the product demo.
  *
- * Pattern-backed pages store only `<!-- wp:pattern {"slug":"forgedseo/page-service"} /-->`,
- * so we match the pattern slug, the video id (expanded editor content), or /service/.
+ * Pages only. Matches `/service/` (covers an expanded pattern in the editor)
+ * and/or a `forgedseo/page-service` pattern reference. A blog post that embeds
+ * the same YouTube id is not a match.
  *
  * @param WP_Post|null $post
  * @return bool
  */
 function forgedseo_core_post_embeds_demo_video($post = null)
 {
-    if (!$post instanceof WP_Post) {
+    if (!$post instanceof WP_Post || $post->post_type !== 'page') {
         return false;
     }
 
-    $content = (string) $post->post_content;
-    $video = forgedseo_core_demo_video();
-
-    if (strpos($content, 'forgedseo/page-service') !== false) {
+    if ($post->post_name === 'service') {
         return true;
     }
 
-    if (strpos($content, $video['id']) !== false) {
-        return true;
-    }
-
-    return $post->post_type === 'page' && $post->post_name === 'service';
+    return strpos((string) $post->post_content, 'forgedseo/page-service') !== false;
 }
 
 /**
- * Current view embeds the product demo.
+ * Front-end view is the Managed Service page that owns the product demo.
  *
  * @return bool
  */
 function forgedseo_core_page_embeds_demo_video()
 {
-    if (!function_exists('is_singular') || !is_singular()) {
+    if (!function_exists('is_page') || !is_page()) {
         return false;
     }
 
@@ -302,7 +297,8 @@ function forgedseo_core_rank_math_demo_video_json_ld($data, $jsonld)
 }
 
 /**
- * Give Rank Math's (Pro) video parser the embed URL even when post_content is a pattern ref.
+ * Give Rank Math's (Pro) video parser the embed URL on the Managed Service page
+ * even when post_content is a pattern ref. Other posts are unchanged.
  *
  * @param string  $content
  * @param WP_Post $post

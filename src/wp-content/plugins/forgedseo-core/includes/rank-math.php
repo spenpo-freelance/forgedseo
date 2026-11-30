@@ -12,8 +12,9 @@
  * Autodetect Video, from `rank_math/video/parser_content`) then stores
  * `rank_math_schema_VideoObject` post meta. The service page body is only a
  * `core/pattern` reference, so includes/video.php injects a complete
- * VideoObject into `rank_math/json_ld` and replaces any auto-generated copy
- * of that video instead of printing a second JSON-LD script.
+ * VideoObject into `rank_math/json_ld` on `/service/` only and replaces any
+ * auto-generated copy of that video on that page instead of printing a second
+ * JSON-LD script. Blog posts that embed the same YouTube id are left alone.
  */
 
 if (!defined('ABSPATH')) {
