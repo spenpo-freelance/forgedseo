@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FORGEDSEO_DEV_SEED_VERSION', '2');
+define('FORGEDSEO_DEV_SEED_VERSION', '3');
 define('FORGEDSEO_DEV_SEED_OPTION', 'forgedseo_dev_seeded');
 define('FORGEDSEO_DEV_SEED_MEDIA_DIR', '/wordpress/wp-content/uploads/forgedseo-seed-media');
 
@@ -405,79 +405,13 @@ function forgedseo_dev_seed_home_content()
 }
 
 /**
- * Live /service/ headings/copy from forgedseo.com.
+ * Point /service/ at the plugin-owned pattern (same contract as production).
  *
  * @return string
  */
 function forgedseo_dev_seed_service_content()
 {
-    $out = '';
-    $out .= forgedseo_dev_seed_h('Managed Service', 1);
-    $out .= forgedseo_dev_seed_p('Consistent authority. Zero overhead. We run ForgedSEO for you — research, content, publishing, and compounding traffic while you stay focused on the product.');
-    $out .= forgedseo_dev_seed_cta('Get started', 'mailto:forgedseo@spenpo.com');
-    $out .= forgedseo_dev_seed_cta('Compare PaaS', '/enterprise/', 'secondary');
-
-    $out .= forgedseo_dev_seed_h('Who it’s for');
-    $out .= forgedseo_dev_seed_p('Founders and marketing leads who want SEO outcomes without hiring a full content org — or babysitting freelancers. Best fit when you need a steady publish cadence, brand-aligned voice, and reporting you can hand to leadership.');
-    $out .= forgedseo_dev_seed_list(
-        array(
-            'Lean marketing teams without an in-house SEO squad',
-            'Founder-led B2B that must compound organic demand while shipping product',
-            'Teams that tried freelancers or generic AI drafts and need consistency',
-        )
-    );
-
-    $out .= forgedseo_dev_seed_h('What you get');
-    $out .= forgedseo_dev_seed_list(
-        array(
-            'Agentic research graph of your business and market',
-            'High-intent content calendar executed on schedule',
-            'Direct WordPress publishing with brand-aligned voice',
-            'Traffic and authority reporting you can actually use',
-        )
-    );
-
-    $out .= forgedseo_dev_seed_h('The first 90 days');
-    $out .= forgedseo_dev_seed_p('A typical managed onboarding maps to three phases. Exact cadence and volume are scoped with you — no fixed prices or SLAs on this page.');
-    $out .= forgedseo_dev_seed_list(
-        array(
-            'Days 1–30: knowledge intake, voice/guardrails, topic graph, first publish wave',
-            'Days 31–60: cadence locked, coverage expands into adjacent intents, early ranking signals reviewed',
-            'Days 61–90: compounding publishes, refresh passes on winners, reporting you can act on',
-        )
-    );
-
-    $out .= forgedseo_dev_seed_h('What you own vs what we own');
-    $out .= forgedseo_dev_seed_h('You own', 3);
-    $out .= forgedseo_dev_seed_list(
-        array(
-            'Business goals, constraints, and product truth',
-            'Brand voice approvals and factual sign-off where needed',
-            'WordPress access / publish permissions for your site',
-            'Final call on topics that touch legal, pricing, or roadmap',
-        )
-    );
-    $out .= forgedseo_dev_seed_h('We own', 3);
-    $out .= forgedseo_dev_seed_list(
-        array(
-            'Research graph, calendar, and publish operations',
-            'Drafting, fact-check pass, and brand-aligned edits',
-            'WordPress publishing and on-page hygiene for shipped posts',
-            'Traffic and authority reporting on a steady cadence',
-        )
-    );
-
-    $out .= forgedseo_dev_seed_h('Deliverables &amp; cadence');
-    $out .= forgedseo_dev_seed_p('You get a living content calendar, posts published to your WordPress on schedule, and reporting that tracks organic traction — not vanity dashboards. Volume and meeting rhythm are set together during onboarding.');
-
-    $out .= forgedseo_dev_seed_h('Proof');
-    $out .= forgedseo_dev_seed_p('A pilot client went from zero to 350 organic clicks/month in 90 days — 42 high-intent posts on a consistent schedule. Consistency compounds.');
-
-    $out .= forgedseo_dev_seed_h('Next step');
-    $out .= forgedseo_dev_seed_p('Tell us about your site and goals. We’ll map a first-90-days outline before anything ships.');
-    $out .= forgedseo_dev_seed_cta('Request managed access', 'mailto:forgedseo@spenpo.com');
-
-    return $out;
+    return '<!-- wp:pattern {"slug":"forgedseo/page-service"} /-->';
 }
 
 /**
