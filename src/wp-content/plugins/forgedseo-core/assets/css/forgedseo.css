@@ -1391,6 +1391,39 @@ body.forgedseo-core .fseo-newsletter--box .fseo-newsletter__form {
   max-width: none;
 }
 
+/* Virtual Buttondown redirect pages (`includes/lead.php`) */
+body.forgedseo-core.fseo-lead .fseo-newsletter,
+body.forgedseo-core.fseo-lead .fseo-newsletter--box {
+  display: none;
+}
+
+body.forgedseo-core .fseo-lead--inbox .fseo-lead-masthead {
+  display: flex;
+  align-items: center;
+  min-height: min(70vh, 36rem);
+}
+
+body.forgedseo-core .fseo-s.fseo-lead-pack > .fseo-wrap {
+  max-width: calc(40rem + 2 * var(--fseo-gutter));
+  gap: 1.25rem;
+}
+
+body.forgedseo-core .fseo-lead-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 1rem 1.75rem;
+  font-size: 1.0625rem;
+  cursor: pointer;
+}
+
+body.forgedseo-core .fseo-lead-download:focus,
+body.forgedseo-core .fseo-lead-download:focus-visible {
+  outline: 2px solid rgba(var(--fseo-glow), 0.35);
+  outline-offset: 2px;
+}
+
 /* Paper hero with a price card (Managed Service) */
 body.forgedseo-core .fseo-hero2--page {
   padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2rem + 5vw, 7rem);

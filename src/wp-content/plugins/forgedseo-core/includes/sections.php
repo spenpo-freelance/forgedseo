@@ -637,8 +637,10 @@ function forgedseo_core_newsletter_anchor()
 }
 
 /**
- * Plain Buttondown embed form (email + hidden embed=1). Delivery of the
- * template pack is the Buttondown welcome email, not this site.
+ * Plain Buttondown embed form (email + hidden embed=1).
+ *
+ * Posts in the current window so Buttondown can 302 to the plugin's
+ * `/check-your-inbox/` (and later `/your-templates/`) redirect URLs.
  *
  * @param string $input_id Unique input id (home and post can share a page).
  * @return string
@@ -650,12 +652,11 @@ function forgedseo_core_newsletter_form($input_id = 'fseo-newsletter-email')
         $input_id = 'fseo-newsletter-email';
     }
 
-    $archive = forgedseo_core_newsletter_archive_url();
     $label = esc_html__('Email', 'forgedseo-core');
     $submit = esc_html__('Send me the templates', 'forgedseo-core');
 
     return '<form class="fseo-newsletter__form" action="' . esc_url(forgedseo_core_newsletter_action_url())
-        . '" method="post" target="popupwindow" onsubmit="window.open(\'' . esc_js($archive) . '\', \'popupwindow\')">'
+        . '" method="post">'
         . '<label class="fseo-newsletter__label" for="' . esc_attr($input_id) . '">' . $label . '</label>'
         . '<div class="fseo-newsletter__row">'
         . '<input class="fseo-newsletter__input" type="email" name="email" id="' . esc_attr($input_id)
@@ -674,7 +675,7 @@ function forgedseo_core_newsletter_form($input_id = 'fseo-newsletter-email')
  */
 function forgedseo_core_s_newsletter($variant = 'band')
 {
-    $note = __('One email a month. Unsubscribe anytime.', 'forgedseo-core');
+    $note = __('Confirm your email and the templates are yours. One email a month. Unsubscribe anytime.', 'forgedseo-core');
 
     if ($variant === 'box') {
         return forgedseo_core_b_group(
