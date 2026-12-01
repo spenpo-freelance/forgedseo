@@ -99,19 +99,26 @@ function forgedseo_core_brand_header_cta($html, $block)
  */
 function forgedseo_core_brand_footer_links($html, $block)
 {
-    if (!is_string($html) || strpos($html, '© ForgedSEO') === false || strpos($html, 'fseo-legal-links') !== false) {
+    if (!is_string($html) || strpos($html, 'fseo-legal-links') !== false) {
+        return $html;
+    }
+
+    $is_copyright = strpos($html, '© ForgedSEO') !== false;
+    $is_theme_credit = strpos($html, 'Designed with') !== false && strpos($html, 'wordpress.org') !== false;
+    if (!$is_copyright && !$is_theme_credit) {
         return $html;
     }
 
     $links = array(
-        '/about/'          => __('About', 'forgedseo-core'),
-        '/privacy-policy/' => __('Privacy', 'forgedseo-core'),
-        '/terms/'          => __('Terms', 'forgedseo-core'),
+        trailingslashit(home_url('/')) . '#' . forgedseo_core_newsletter_anchor() => __('Free ForgedSEO templates', 'forgedseo-core'),
+        home_url('/about/')                                                       => __('About', 'forgedseo-core'),
+        home_url('/privacy-policy/')                                              => __('Privacy', 'forgedseo-core'),
+        home_url('/terms/')                                                       => __('Terms', 'forgedseo-core'),
     );
 
     $out = '';
-    foreach ($links as $path => $label) {
-        $out .= ' · <a href="' . esc_url(home_url($path)) . '">' . esc_html($label) . '</a>';
+    foreach ($links as $href => $label) {
+        $out .= ' · <a href="' . esc_url($href) . '">' . esc_html($label) . '</a>';
     }
 
     $pos = strrpos($html, '</p>');

@@ -19,6 +19,8 @@ $header = '<!-- wp:post-terms {"term":"category","className":"fseo-kicker"} /-->
         )
     );
 
+$newsletter = forgedseo_core_s_newsletter('box');
+
 $end_cta = forgedseo_core_b_group(
     'fseo-end-cta',
     forgedseo_core_b_group(
@@ -39,7 +41,7 @@ $sections = array(
     forgedseo_core_s_band(
         'paper',
         'fseo-post-body',
-        '<!-- wp:post-content {"className":"fseo-prose","layout":{"type":"default"}} /-->' . "\n\n" . $end_cta
+        '<!-- wp:post-content {"className":"fseo-prose","layout":{"type":"default"}} /-->' . "\n\n" . $newsletter . "\n\n" . $end_cta
     ),
     forgedseo_core_s_band(
         'paper',
