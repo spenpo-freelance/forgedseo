@@ -244,6 +244,8 @@ function forgedseo_core_lead_pre_handle_404($handled, $wp_query)
 }
 
 /**
+ * Use the block-theme canvas so header/footer layout CSS matches the rest of the site.
+ *
  * @param string $template
  * @return string
  */
@@ -255,7 +257,34 @@ function forgedseo_core_lead_template_include($template)
 
     status_header(200);
 
+    global $_wp_current_template_content, $_wp_current_template_id;
+
+    $theme = forgedseo_core_page_h1_theme_slug();
+    $_wp_current_template_id = $theme . '//page';
+    $_wp_current_template_content = forgedseo_core_lead_block_template();
+
+    $canvas = ABSPATH . WPINC . '/template-canvas.php';
+    if (is_readable($canvas)) {
+        return $canvas;
+    }
+
     return FORGEDSEO_CORE_DIR . 'templates/lead.php';
+}
+
+/**
+ * Header + main + footer block markup for the current lead page.
+ *
+ * @return string
+ */
+function forgedseo_core_lead_block_template()
+{
+    $theme = forgedseo_core_page_h1_theme_slug();
+
+    return '<!-- wp:template-part {"slug":"header","theme":"' . $theme . '"} /-->' . "\n\n"
+        . '<!-- wp:group {"tagName":"main","className":"fseo-main","layout":{"type":"default"}} -->' . "\n"
+        . '<main class="wp-block-group fseo-main">' . forgedseo_core_lead_markup() . '</main>' . "\n"
+        . '<!-- /wp:group -->' . "\n\n"
+        . '<!-- wp:template-part {"slug":"footer","theme":"' . $theme . '"} /-->';
 }
 
 /**

@@ -7,13 +7,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$theme = forgedseo_core_page_h1_theme_slug();
-$inner = forgedseo_core_lead_markup();
-$markup = '<!-- wp:template-part {"slug":"header","theme":"' . $theme . '"} /-->' . "\n\n"
-    . '<!-- wp:group {"tagName":"main","className":"fseo-main","layout":{"type":"default"}} -->' . "\n"
-    . '<main class="wp-block-group fseo-main">' . $inner . '</main>' . "\n"
-    . '<!-- /wp:group -->' . "\n\n"
-    . '<!-- wp:template-part {"slug":"footer","theme":"' . $theme . '"} /-->';
+$markup = forgedseo_core_lead_block_template();
 
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
