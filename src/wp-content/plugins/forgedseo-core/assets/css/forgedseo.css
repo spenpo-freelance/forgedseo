@@ -532,6 +532,7 @@ body.forgedseo-core .fseo-wrap {
   box-sizing: border-box;
   width: 100%;
   max-width: calc(var(--fseo-wrap) + 2 * var(--fseo-gutter));
+  min-width: 0;
   margin-inline: auto;
   padding-inline: var(--fseo-gutter);
 }
@@ -1309,6 +1310,7 @@ body.forgedseo-core .fseo-newsletter__form {
   gap: 0.5rem;
   width: 100%;
   max-width: 40rem;
+  min-width: 0;
 }
 
 body.forgedseo-core .fseo-newsletter__label {
@@ -1322,11 +1324,16 @@ body.forgedseo-core .fseo-newsletter__row {
   flex-wrap: wrap;
   gap: 0.75rem;
   align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
 }
 
 body.forgedseo-core .fseo-newsletter__input {
   box-sizing: border-box;
   flex: 1 1 14rem;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   min-height: 52px;
   margin: 0;
   padding: 0.75rem 1rem;
@@ -1350,6 +1357,7 @@ body.forgedseo-core .fseo-newsletter__submit {
   cursor: pointer;
   appearance: none;
   flex: 0 0 auto;
+  max-width: 100%;
   min-height: 52px;
   padding: 0.95rem 1.65rem;
 }
@@ -1367,11 +1375,13 @@ body.forgedseo-core .fseo-newsletter__submit:focus-visible {
 }
 
 body.forgedseo-core .fseo-newsletter--box {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
   width: 100%;
   max-width: 45rem;
+  min-width: 0;
   padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
   border: 1px solid var(--fseo-line);
   border-radius: var(--fseo-radius-lg);
@@ -1778,7 +1788,13 @@ body.forgedseo-core .fseo-prose blockquote {
 }
 
 body.forgedseo-core .fseo-prose img {
+  max-width: 100%;
+  height: auto;
   border-radius: var(--fseo-radius);
+}
+
+body.forgedseo-core .fseo-prose :is(figure, video, iframe) {
+  max-width: 100%;
 }
 
 /* Blog cards */
@@ -1786,16 +1802,28 @@ body.forgedseo-core .fseo-posts {
   padding-top: clamp(3.5rem, 2rem + 4vw, 6rem);
 }
 
+body.forgedseo-core .fseo-query {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
 body.forgedseo-core .fseo-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 body.forgedseo-core .fseo-cards > li {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 640px) {
@@ -1812,9 +1840,13 @@ body.forgedseo-core .fseo-cards > li {
 }
 
 body.forgedseo-core .fseo-card {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
   overflow: hidden;
   border: 1px solid var(--fseo-line);
   border-radius: var(--fseo-radius-lg);
@@ -1829,6 +1861,9 @@ body.forgedseo-core .fseo-card:hover {
 
 body.forgedseo-core .fseo-card__media {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   aspect-ratio: 16 / 9;
   background:
     url("../img/forgedseo-mark.svg") center / auto 32% no-repeat,
@@ -1838,12 +1873,14 @@ body.forgedseo-core .fseo-card__media {
 
 body.forgedseo-core .fseo-card__media .wp-block-post-featured-image {
   height: 100%;
+  max-width: 100%;
   margin: 0;
 }
 
 body.forgedseo-core .fseo-card__media .wp-block-post-featured-image :is(a, img) {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 100%;
   object-fit: cover;
 }
@@ -1859,6 +1896,10 @@ body.forgedseo-core .fseo-card__body {
 body.forgedseo-core .fseo-s .fseo-kicker a {
   color: inherit;
   text-decoration: none;
+}
+
+body.forgedseo-core .fseo-card .wp-block-post-title {
+  overflow-wrap: break-word;
 }
 
 body.forgedseo-core .fseo-card .wp-block-post-title a {
@@ -1976,11 +2017,14 @@ body.forgedseo-core .fseo-post-feature:not(:has(img)) {
 
 body.forgedseo-core .fseo-post-feature__img {
   max-width: 65rem;
+  min-width: 0;
   margin: 0 auto;
 }
 
 body.forgedseo-core .fseo-post-feature__img img {
   width: 100%;
+  max-width: 100%;
+  height: auto;
   aspect-ratio: 2 / 1;
   object-fit: cover;
   border: 1px solid var(--fseo-line-dark);
@@ -2008,11 +2052,13 @@ body.forgedseo-core .fseo-s.fseo-post-body .fseo-prose p {
 }
 
 body.forgedseo-core .fseo-end-cta {
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem 2rem;
+  min-width: 0;
   padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
   border: 1px solid var(--fseo-line-dark);
   border-radius: var(--fseo-radius-lg);
