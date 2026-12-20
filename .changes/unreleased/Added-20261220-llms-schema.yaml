@@ -1,0 +1,3 @@
+kind: Added
+body: Serve /llms.txt and emit Organization plus FAQPage JSON-LD (injected into Rank Math’s graph when present) so AI crawlers can read ForgedSEO’s services, FAQs, and knowledge graph without duplicating Rank Math schema.
+time: 2026-12-20T13:45:00Z

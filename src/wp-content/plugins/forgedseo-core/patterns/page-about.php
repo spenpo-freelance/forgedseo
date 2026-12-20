@@ -41,6 +41,7 @@ $sections = array(
     ),
     forgedseo_core_s_proof(),
     forgedseo_core_pattern_markup('home-plans'),
+    forgedseo_core_faq_section('about'),
     forgedseo_core_pattern_markup('home-contact'),
 );
 

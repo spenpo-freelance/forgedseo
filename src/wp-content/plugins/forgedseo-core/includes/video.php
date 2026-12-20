@@ -176,25 +176,6 @@ function forgedseo_core_demo_video_schema_via_rank_math($set = null)
 }
 
 /**
- * @param mixed  $node
- * @param string $type
- * @return bool
- */
-function forgedseo_core_schema_node_is_type($node, $type)
-{
-    if (!is_array($node) || !isset($node['@type'])) {
-        return false;
-    }
-
-    $types = $node['@type'];
-    if (is_string($types)) {
-        return $types === $type;
-    }
-
-    return is_array($types) && in_array($type, $types, true);
-}
-
-/**
  * @param mixed $node
  * @return bool
  */
