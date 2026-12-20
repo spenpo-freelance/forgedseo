@@ -13,6 +13,8 @@
 !scripts/**
 scripts/**/node_modules/
 scripts/**/node_modules/**
+!tests/
+!tests/**
 !.cursor/
 !.cursor/environment.json
 !.cursor/rules/
