@@ -80,17 +80,7 @@ $sections = array(
             ),
         )
     ),
-    forgedseo_core_s_faq(
-        array(
-            'sub'   => 'Want a walkthrough? <a href="#contact">Request early access</a> and we will demo the Command Center and Strategist.',
-            'items' => array(
-                array('Can we deploy it ourselves?', 'Yes. Run ForgedSEO locally or in the cloud; we set it up with you during onboarding.'),
-                array('How is it priced?', 'Seats, rate limits and support terms are scoped with each early-access team.'),
-                array('Is it the same engine as Managed Service?', 'Yes. The stack that took our pilot client from zero to 350+ organic clicks a month is the one your team runs.'),
-                array('Where does our data live?', 'Your knowledge base and proprietary data stay under your control.'),
-            ),
-        )
-    ),
+    forgedseo_core_faq_section('enterprise'),
     forgedseo_core_pattern_markup('home-contact'),
 );
 

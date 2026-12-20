@@ -149,8 +149,9 @@ function forgedseo_core_home_sections()
         'proof'    => __('Home: pilot proof', 'forgedseo-core'),
         'pipeline' => __('Home: how it works', 'forgedseo-core'),
         'agents'   => __('Home: agents', 'forgedseo-core'),
-        'why'      => __('Home: why ForgedSEO', 'forgedseo-core'),
+        'why'        => __('Home: why ForgedSEO', 'forgedseo-core'),
         'plans'      => __('Home: plans', 'forgedseo-core'),
+        'faq'        => __('Home: FAQ', 'forgedseo-core'),
         'newsletter' => __('Home: newsletter', 'forgedseo-core'),
         'contact'    => __('Home: contact', 'forgedseo-core'),
     );

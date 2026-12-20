@@ -513,7 +513,7 @@ function forgedseo_core_s_faq($a)
         'paper',
         'fseo-faq',
         forgedseo_core_s_head('FAQ', 'Questions,<br>answered.', $a['sub']) . "\n\n" . forgedseo_core_b_group('fseo-faq__list', $items),
-        array('wrap' => 'fseo-faq__grid')
+        array('wrap' => 'fseo-faq__grid', 'anchor' => 'faq')
     );
 }
 

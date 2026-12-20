@@ -781,9 +781,10 @@ function forgedseo_core_aioseo_organization_base_url($item)
 }
 
 /**
- * Ensure Organization JSON-LD has square-mark logo + contactPoint.
+ * Ensure Organization JSON-LD has square-mark logo + contactPoint + FAQPage.
  *
- * Leaves BreadcrumbList / WebPage / WebSite untouched. Does not invent sameAs.
+ * Delegates to includes/schema.php so Rank Math and AIOSEO share one graph
+ * enricher. Leaves BreadcrumbList / WebPage / WebSite nodes in place.
  *
  * @param mixed $graph
  * @return mixed
@@ -792,6 +793,14 @@ function forgedseo_core_aioseo_enrich_organization_schema($graph)
 {
     if (!is_array($graph)) {
         return $graph;
+    }
+
+    if (function_exists('forgedseo_core_schema_via_seo_plugin')) {
+        forgedseo_core_schema_via_seo_plugin(true);
+    }
+
+    if (function_exists('forgedseo_core_schema_enrich_graph')) {
+        return forgedseo_core_schema_enrich_graph($graph);
     }
 
     foreach ($graph as $key => $item) {

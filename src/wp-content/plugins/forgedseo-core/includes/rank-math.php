@@ -7,6 +7,11 @@
  * passwords, MCP connectors) can then read and write them via the post/page
  * `meta` object without going through Rank Math's own admin routes.
  *
+ * Organization / FAQPage JSON-LD is not registered here; includes/schema.php
+ * injects those nodes into `rank_math/json_ld` (and prints a fallback graph
+ * when Rank Math skips a view). Fallback meta descriptions live in
+ * includes/meta.php. /llms.txt is served from includes/llms.php.
+ *
  * VideoObject for the Managed Service YouTube demo is not registered here.
  * Rank Math Pro auto-detects YouTube iframes from post_content (and, with
  * Autodetect Video, from `rank_math/video/parser_content`) then stores

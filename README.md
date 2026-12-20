@@ -70,7 +70,7 @@ The Meow WordPress MCP connection is **content-only**: pages, posts, media, and 
 ```
 src/wp-content/plugins/forgedseo-core/
   forgedseo-core.php    bootstrap
-  includes/             enqueue, CTA shortcode, AIOSEO meta→table sync
+  includes/             enqueue, CTA shortcode, Rank Math/AIOSEO schema, /llms.txt, meta fallbacks
   assets/css/           design tokens + TT5 base styles
   assets/fonts/         self-hosted Inter variable woff2 (SIL OFL)
   assets/js/            header scroll affordance
